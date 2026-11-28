@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH-ContextSearch",
+    "description": "Adds a find bar to every DeepSeek Harness conversation: press Ctrl+F (Cmd+F on macOS) to search the loaded transcript. Typing searches as you go; every active match scrolls the conversation to that match and centers it. Enter or the arrow buttons move between matches, Shift+Enter goes back, F3 repeats, Aa toggles case matching, and Escape closes. A match inside a collapsed tool or reasoning row expands that row, and nested capped group scrollers move to the match first. Only messages already loaded in the current conversation are searched; turning the plugin off removes the shortcut and the bar."
+  }
+}
