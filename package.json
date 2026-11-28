@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "author": "FYDsH3",
+  "license": "MIT",
   "description": "Ctrl+F search inside the loaded DeepSeek Harness conversation",
   "keywords": [
     "dsh",
@@ -32,8 +34,12 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "README.en.md"
   ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {

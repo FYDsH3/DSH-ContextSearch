@@ -1,8 +1,10 @@
 # DSH-ContextSearch
 
-在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的对话里按 **Ctrl+F**（macOS 为 **Cmd+F**）搜索当前已加载的上下文。所有命中都会高亮，切换匹配时对话会自动滚动到对应位置并居中。
+中文 | [English](README.en.md)
 
-A Ctrl+F find bar for DeepSeek Harness conversations: it searches the loaded transcript, highlights every match, and scrolls each active match into the middle of the conversation.
+[![Validate](https://github.com/FYDsH3/DSH-ContextSearch/actions/workflows/validate.yml/badge.svg)](https://github.com/FYDsH3/DSH-ContextSearch/actions/workflows/validate.yml)
+
+在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的对话里按 **Ctrl+F**（macOS 为 **Cmd+F**）搜索当前已加载的上下文。所有命中都会高亮，切换匹配时对话会自动滚动到对应位置并居中。
 
 ![DSH-ContextSearch icon](icon.svg)
 
@@ -65,13 +67,21 @@ A Ctrl+F find bar for DeepSeek Harness conversations: it searches the loaded tra
 | `package.json` | bundle 与 `dsh.client` 声明 |
 | `locale/*.json` | 插件管理页的标题与说明（中文/英文） |
 | `icon.svg` | 插件图标 |
+| `scripts/validate.mjs` | 无依赖的仓库校验脚本（CI 与本地共用） |
+| `.github/workflows/validate.yml` | GitHub Actions 校验工作流 |
 
 ## 开发
 
 没有构建步骤：`client.js` 直接使用 DSH 的 `window.__ModuleLoader__.load` 模块格式编写，React 从浏览器模块表取得。修改后需要在 Plugins 里禁用再启用插件（或重启 DSH），让新的 Client bundle 重新加载。
 
----
+本地校验：
 
-## English
+```sh
+npm run validate
+```
 
-DSH-ContextSearch adds a browser-style find bar to DeepSeek Harness conversations. It searches the currently loaded transcript (not unloaded history), highlights every match with the CSS Custom Highlight API without touching host DOM, and centers each active match in the conversation scrollport, including matches inside collapsed tool or reasoning rows and nested scroll containers. Install it as a local bundle through **Plugins → Add plugin**, then press `Ctrl+F` (`Cmd+F` on macOS) in any conversation.
+校验内容包括包名与 `dsh.bundle` / `dsh.client` 声明、exports 与 files、patch 行、语言文件、Client 模块 id、平台模块依赖、JS 语法、图标规格、双语文档、LICENSE 以及是否残留旧标识。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 FYDsH3
